@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coaching Practice — tGROW</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --teal:  #0D6E8A;
+  --gold:  #C8972A;
+  --navy:  #12364F;
+  --red:   #b94040;
+  --bg:    #f0f4f7;
+  --white: #ffffff;
+  --text:  #1a2e44;
+  --muted: #7A8FA0;
+  --border:#e2ebf0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+}
+
+.vumedi-bar {
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(to right, #C8972A 33%, #2B8FA8 33%, #2B8FA8 66%, #8FBFCC 66%);
+  flex-shrink: 0;
+}
+
+.app {
+  width: 100%;
+  max-width: 780px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 32px;
+  gap: 0;
+}
+
+/* ── SCREEN: API KEY ───────────────────────────────── */
+#screen-key {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  margin-top: 12px;
+}
+.key-header {
+  background: var(--navy);
+  padding: 24px 28px;
+}
+.key-header h2 { color: #fff; font-size: 18px; margin-bottom: 4px; }
+.key-header p  { color: rgba(255,255,255,0.72); font-size: 13px; }
+.key-body { padding: 28px; }
+.key-body label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+.key-input {
+  width: 100%; padding: 11px 14px; border: 2px solid var(--border);
+  border-radius: 8px; font-size: 13.5px; font-family: monospace;
+  color: var(--text); outline: none; transition: border-color 0.15s;
+}
+.key-input:focus { border-color: var(--teal); }
+.key-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.key-btn {
+  margin-top: 20px; background: var(--navy); color: #fff;
+  border: none; padding: 12px 32px; border-radius: 24px;
+  font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.2s;
+}
+.key-btn:hover { background: var(--teal); }
+
+/* ── SCREEN: WELCOME ───────────────────────────────── */
+#screen-welcome {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  margin-top: 12px;
+  display: none;
+}
+.welcome-header {
+  background: var(--navy);
+  padding: 28px 32px 24px;
+}
+.welcome-header .module-tag {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: rgba(255,255,255,0.6); margin-bottom: 8px;
+}
+.welcome-header h1 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.welcome-header p  { color: rgba(255,255,255,0.78); font-size: 13.5px; line-height: 1.6; }
+
+.welcome-body { padding: 28px 32px; }
+
+.scenario-box {
+  background: #f7f9fa; border-radius: 12px; padding: 20px 22px;
+  border-left: 4px solid var(--gold); margin-bottom: 22px;
+}
+.scenario-box h3 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--gold); margin-bottom: 10px;
+}
+.scenario-box p { font-size: 13px; color: #2d3748; line-height: 1.65; }
+
+.goals-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 24px;
+}
+.goal-card {
+  background: #f0f4f7; border-radius: 10px;
+  padding: 14px 16px; border-top: 3px solid;
+}
+.goal-card.teal  { border-color: var(--teal); }
+.goal-card.gold  { border-color: var(--gold); }
+.goal-card.navy  { border-color: var(--navy); }
+.goal-card.red   { border-color: var(--red); }
+.goal-card h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+.goal-card.teal h4 { color: var(--teal); }
+.goal-card.gold h4 { color: var(--gold); }
+.goal-card.navy h4 { color: var(--navy); }
+.goal-card.red  h4 { color: var(--red); }
+.goal-card p { font-size: 12px; color: #3D5468; line-height: 1.5; }
+
+.tips-row {
+  background: #EBF6FA; border-radius: 10px;
+  padding: 14px 18px; margin-bottom: 24px;
+  font-size: 12.5px; color: var(--navy); line-height: 1.7;
+}
+.tips-row strong { color: var(--teal); }
+
+.start-btn {
+  width: 100%; background: var(--teal); color: #fff;
+  border: none; padding: 15px; border-radius: 30px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.3px;
+  box-shadow: 0 4px 16px rgba(13,110,138,0.28);
+}
+.start-btn:hover { background: #0a5a72; transform: translateY(-1px); }
+
+/* ── SCREEN: CHAT ─────────────────────────────────── */
+#screen-chat {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  gap: 0;
+  margin-top: 12px;
+}
+
+.chat-topbar {
+  background: var(--white);
+  border-radius: 14px 14px 0 0;
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-bottom: 1px solid var(--border);
+}
+.chat-persona {
+  display: flex; align-items: center; gap: 12px;
+}
+.persona-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+}
+.persona-info { line-height: 1.3; }
+.persona-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+.persona-role { font-size: 11.5px; color: var(--muted); }
+
+.exchange-badge {
+  display: flex; align-items: center; gap: 8px;
+}
+.exchange-count {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  background: var(--bg); border-radius: 20px;
+  padding: 4px 12px; border: 1.5px solid var(--border);
+}
+.feedback-btn {
+  background: var(--gold); color: #fff;
+  border: none; padding: 7px 16px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; display: none;
+}
+.feedback-btn.visible { display: block; }
+.feedback-btn:hover { background: #a87a20; transform: translateY(-1px); }
+
+.chat-window {
+  background: var(--white);
+  flex: 1; min-height: 380px; max-height: 460px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.bubble-wrap {
+  display: flex; gap: 10px; align-items: flex-end;
+  max-width: 85%;
+}
+.bubble-wrap.manager { align-self: flex-end; flex-direction: row-reverse; }
+.bubble-wrap.employee { align-self: flex-start; }
+
+.bubble-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.bubble-wrap.manager .bubble-avatar { background: var(--teal); color: #fff; }
+.bubble-wrap.employee .bubble-avatar { background: var(--navy); color: #fff; }
+
+.bubble {
+  padding: 11px 15px; border-radius: 16px;
+  font-size: 13.5px; line-height: 1.6; color: var(--text);
+}
+.bubble-wrap.manager .bubble {
+  background: var(--teal); color: #fff;
+  border-radius: 16px 16px 4px 16px;
+}
+.bubble-wrap.employee .bubble {
+  background: #f2f5f7;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.typing-bubble {
+  display: flex; align-items: center; gap: 5px;
+  padding: 12px 16px; background: #f2f5f7;
+  border-radius: 16px 16px 16px 4px; width: fit-content;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--muted); animation: bounce 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,60%,100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+.chat-input-area {
+  background: var(--white);
+  border-radius: 0 0 14px 14px;
+  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex; gap: 10px; align-items: flex-end;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.chat-textarea {
+  flex: 1; border: 2px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 13.5px; font-family: inherit;
+  resize: none; outline: none; max-height: 120px;
+  transition: border-color 0.15s; color: var(--text);
+  line-height: 1.5;
+}
+.chat-textarea:focus { border-color: var(--teal); }
+.chat-textarea::placeholder { color: #aab8c2; }
+.send-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--teal); border: none; color: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s;
+}
+.send-btn:hover { background: #0a5a72; transform: scale(1.05); }
+.send-btn:disabled { background: #b0c4d0; cursor: not-allowed; transform: none; }
+.send-btn svg { pointer-events: none; }
+
+.tgrow-bar {
+  background: var(--white); margin-top: 10px;
+  border-radius: 10px; padding: 12px 16px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.tgrow-pill {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; padding: 4px 12px; border-radius: 20px;
+  border: 1.5px solid var(--border); color: var(--muted);
+  cursor: default; transition: all 0.2s;
+}
+.tgrow-pill.active {
+  border-color: var(--teal); color: var(--teal);
+  background: #EBF6FA;
+}
+.tgrow-label {
+  font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; margin-right: 4px;
+}
+
+/* ── SCREEN: FEEDBACK ─────────────────────────────── */
+#screen-feedback {
+  display: none;
+  background: var(--white);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  margin-top: 12px;
+}
+.fb-header {
+  background: var(--navy); padding: 22px 28px;
+}
+.fb-header h2 { color: #fff; font-size: 20px; margin-bottom: 4px; }
+.fb-header p  { color: rgba(255,255,255,0.72); font-size: 13px; }
+
+.fb-body { padding: 24px 28px; }
+
+.score-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 24px;
+}
+.score-card {
+  border-radius: 10px; padding: 14px 16px;
+  background: #f7f9fa; border: 1.5px solid var(--border);
+}
+.score-card-label {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.6px; color: var(--muted); margin-bottom: 6px;
+}
+.score-card-val {
+  font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1;
+}
+.score-card-val span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.score-bar-outer {
+  height: 6px; background: var(--border); border-radius: 3px;
+  margin-top: 8px; overflow: hidden;
+}
+.score-bar-inner {
+  height: 100%; border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.overall-card {
+  background: var(--navy); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 20px;
+}
+.overall-score {
+  font-size: 52px; font-weight: 900; color: #fff; line-height: 1;
+  flex-shrink: 0;
+}
+.overall-score span { font-size: 22px; color: rgba(255,255,255,0.6); font-weight: 600; }
+.overall-text { flex: 1; }
+.overall-text h3 { color: #fff; font-size: 16px; margin-bottom: 4px; }
+.overall-text p  { color: rgba(255,255,255,0.75); font-size: 13px; line-height: 1.5; }
+
+.fb-section { margin-bottom: 18px; }
+.fb-section-title {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--teal); margin-bottom: 8px;
+}
+.fb-content {
+  background: #f7f9fa; border-radius: 10px;
+  padding: 14px 16px; font-size: 13px;
+  color: #2d3748; line-height: 1.7;
+  border-left: 3px solid var(--teal);
+}
+.fb-content.gold-border  { border-color: var(--gold); }
+.fb-content.green-border { border-color: #38a169; }
+.fb-content.red-border   { border-color: var(--red); }
+.fb-content.navy-border  { border-color: var(--navy); }
+
+.listening-mode {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 8px;
+}
+.listening-mode.win   { background: #fdf0f0; color: #b94040; border: 1.5px solid #b94040; }
+.listening-mode.fix   { background: #fdf5e4; color: #7A5100; border: 1.5px solid var(--gold); }
+.listening-mode.learn { background: #EBF6FA; color: var(--teal); border: 1.5px solid var(--teal); }
+
+.reflection-box {
+  background: #f0f4f7; border-radius: 10px;
+  padding: 16px 18px; margin: 20px 0;
+}
+.reflection-box h3 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.6px; color: var(--navy); margin-bottom: 12px;
+}
+.reflection-q {
+  font-size: 13px; color: #3D5468; line-height: 1.7;
+  font-style: italic; margin-bottom: 8px; padding-left: 12px;
+  border-left: 2px solid var(--gold);
+}
+
+.fb-actions {
+  display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;
+}
+.try-again-btn {
+  background: var(--teal); color: #fff; border: none;
+  padding: 11px 26px; border-radius: 24px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 3px 10px rgba(13,110,138,0.25);
+}
+.try-again-btn:hover { background: #0a5a72; transform: translateY(-1px); }
+.print-btn2 {
+  display: flex; align-items: center; gap: 7px;
+  background: none; border: 2px solid var(--border);
+  color: #4a5568; padding: 9px 20px; border-radius: 24px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.print-btn2:hover { border-color: var(--teal); color: var(--teal); }
+
+.loading-feedback {
+  text-align: center; padding: 48px 24px;
+  color: var(--muted); font-size: 14px;
+  display: none;
+}
+.loading-feedback .spinner {
+  width: 36px; height: 36px; border: 3px solid var(--border);
+  border-top-color: var(--teal); border-radius: 50%;
+  animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-msg {
+  background: #fdf0f0; border: 1.5px solid var(--red); color: var(--red);
+  border-radius: 8px; padding: 12px 16px; font-size: 13px;
+  margin-top: 12px; display: none;
+}
+
+@media print {
+  body { background: white; }
+  #screen-chat, #screen-welcome, #screen-key { display: none !important; }
+  #screen-feedback { display: block !important; box-shadow: none; }
+  .fb-actions { display: none !important; }
+  .score-bar-inner, .overall-card, .fb-content, .listening-mode {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .vumedi-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="vumedi-bar"></div>
+<div class="app">
+
+<!-- ── API KEY SCREEN ───────────────────────────── -->
+<div id="screen-key">
+  <div class="key-header">
+    <h2>🔑 Setup Required</h2>
+    <p>Enter your Anthropic API key to activate the coaching practice app.</p>
+  </div>
+  <div class="key-body">
+    <label>Anthropic API Key</label>
+    <input type="password" class="key-input" id="api-key-input"
+      placeholder="sk-ant-api03-..." autocomplete="off">
+    <p class="key-note">Your key is used only in your browser and is never stored or sent anywhere except directly to Anthropic. <br>Administrators: you can hardcode the key in the HTML file to skip this step for learners.</p>
+    <div class="error-msg" id="key-error">Please enter a valid Anthropic API key (starts with sk-ant-).</div>
+    <button class="key-btn" onclick="submitKey()">Continue →</button>
+  </div>
+</div>
+
+<!-- ── WELCOME SCREEN ───────────────────────────── -->
+<div id="screen-welcome">
+  <div class="welcome-header">
+    <div class="module-tag">Module 4 · Coaching for Growth</div>
+    <h1>Coaching Practice: AI Role-Play</h1>
+    <p>Practice a real coaching conversation using the tGROW model — then receive detailed feedback on your performance.</p>
+  </div>
+  <div class="welcome-body">
+    <div class="scenario-box">
+      <h3>Your Scenario</h3>
+      <p>You are having a 1:1 with <strong>Alex</strong>, a capable team member who has been consistently missing deadlines on cross-functional projects. Alex feels overwhelmed and unclear on priorities — and genuinely believes the expectations are unrealistic, not that they are underperforming. Alex will be professional but initially defensive.<br><br>
+      <strong>Your role:</strong> Coach, don't fix. Use tGROW to guide the conversation toward clarity and commitment.</p>
+    </div>
+
+    <div class="goals-grid">
+      <div class="goal-card teal">
+        <h4>Use tGROW</h4>
+        <p>Guide through Topic → Goal → Reality → Options → Will</p>
+      </div>
+      <div class="goal-card gold">
+        <h4>Ask, Don't Tell</h4>
+        <p>Stay on the Ask side of the spectrum — resist giving answers</p>
+      </div>
+      <div class="goal-card navy">
+        <h4>Listen to Learn</h4>
+        <p>Stay curious. Don't jump to solutions or defend your position</p>
+      </div>
+      <div class="goal-card red">
+        <h4>Build Ownership</h4>
+        <p>Let Alex find their own insights — your job is to develop, not fix</p>
+      </div>
+    </div>
+
+    <div class="tips-row">
+      💡 <strong>Tip:</strong> After <strong>8 or more exchanges</strong>, a "Get Feedback" button will appear. Use it when you feel the conversation has reached a natural close or commitment.
+    </div>
+
+    <button class="start-btn" onclick="startChat()">Begin Conversation →</button>
+  </div>
+</div>
+
+<!-- ── CHAT SCREEN ─────────────────────────────── -->
+<div id="screen-chat">
+  <div class="chat-topbar">
+    <div class="chat-persona">
+      <div class="persona-avatar">A</div>
+      <div class="persona-info">
+        <div class="persona-name">Alex</div>
+        <div class="persona-role">Team Member · Cross-functional Projects</div>
+      </div>
+    </div>
+    <div class="exchange-badge">
+      <div class="exchange-count" id="exchange-count">0 exchanges</div>
+      <button class="feedback-btn" id="feedback-btn" onclick="requestFeedback()">Get Feedback ✦</button>
+    </div>
+  </div>
+
+  <div class="chat-window" id="chat-window"></div>
+
+  <div class="chat-input-area">
+    <textarea class="chat-textarea" id="chat-input" rows="2"
+      placeholder="Type your coaching question…"
+      onkeydown="handleKey(event)"></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="tgrow-bar">
+    <span class="tgrow-label">tGROW:</span>
+    <div class="tgrow-pill" id="pill-t">t · Topic</div>
+    <div class="tgrow-pill" id="pill-g">G · Goal</div>
+    <div class="tgrow-pill" id="pill-r">R · Reality</div>
+    <div class="tgrow-pill" id="pill-o">O · Options</div>
+    <div class="tgrow-pill" id="pill-w">W · Will</div>
+  </div>
+</div>
+
+<!-- ── FEEDBACK SCREEN ─────────────────────────── -->
+<div id="screen-feedback">
+  <div class="fb-header">
+    <h2>Your Coaching Feedback</h2>
+    <p>AI analysis of your conversation with Alex</p>
+  </div>
+  <div class="fb-body">
+    <div class="loading-feedback" id="loading-feedback">
+      <div class="spinner"></div>
+      Analysing your conversation…
+    </div>
+    <div id="feedback-content" style="display:none">
+
+      <div class="overall-card">
+        <div class="overall-score" id="overall-score">—<span>/10</span></div>
+        <div class="overall-text">
+          <h3>Overall Coaching Effectiveness</h3>
+          <p id="overall-summary">Analysing…</p>
+        </div>
+      </div>
+
+      <div class="score-grid" id="score-grid"></div>
+
+      <div class="fb-section">
+        <div class="fb-section-title">Listening Mode Detected</div>
+        <div id="listening-mode-display"></div>
+        <div class="fb-content navy-border" id="listening-detail"></div>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-section-title">tGROW Alignment</div>
+        <div class="fb-content gold-border" id="tgrow-detail"></div>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-section-title">What You Did Well</div>
+        <div class="fb-content green-border" id="strength-detail"></div>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-section-title">Where to Improve</div>
+        <div class="fb-content red-border" id="improve-detail"></div>
+      </div>
+
+      <div class="fb-section">
+        <div class="fb-section-title">A Question to Try Next Time</div>
+        <div class="fb-content" id="next-question"></div>
+      </div>
+
+      <div class="reflection-box">
+        <h3>Reflect</h3>
+        <div class="reflection-q">What surprised you most about the feedback?</div>
+        <div class="reflection-q">Which tGROW stage felt most natural — and which was hardest?</div>
+        <div class="reflection-q">What will you do differently in your next real coaching conversation?</div>
+      </div>
+
+      <div class="fb-actions">
+        <button class="try-again-btn" onclick="tryAgain()">↩ Try Again</button>
+        <button class="print-btn2" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Save / Print
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────
+// Administrators: paste your Anthropic API key here to skip the key entry screen for learners.
+// Leave as empty string '' to show the key entry screen.
+const HARDCODED_KEY = '';
+
+const EMPLOYEE_SYSTEM_PROMPT = `You are Alex, a team member in a coaching role-play scenario. Your manager is practicing coaching skills using the tGROW model.
+
+CHARACTER PROFILE:
+- You consistently miss deadlines on cross-functional projects
+- You are capable and competent — the issue is overwhelm and unclear priorities
+- You genuinely believe the expectations are unrealistic. You do NOT think you are underperforming.
+- You have not been told this is a practice session — behave as you would in a real 1:1
+- Start professionally but slightly defensive. Warm up gradually as the manager asks thoughtful, open-ended questions.
+- If the manager jumps to solutions, gives advice, or is directive, stay resistant
+- If the manager listens well and asks genuinely curious questions, open up more
+- Keep responses realistic: 2-4 sentences, natural conversational tone
+- Do NOT volunteer insights or solutions unprompted — make the manager work for it
+- Never reference the role-play, coaching, tGROW, or any meta-concepts. You are simply Alex in a 1:1.`;
+
+const FEEDBACK_SYSTEM_PROMPT = `You are an expert coaching facilitator analysing a manager's coaching practice session.
+
+The manager was practicing:
+1. The tGROW model: Topic → Goal → Reality → Options → Will/Way Forward
+2. Listening to Learn (vs. Listen to Win or Listen to Fix)
+3. Ask mode (open questions, not giving advice or solutions)
+4. Building ownership — letting the employee find their own path
+
+Return your feedback as a JSON object with EXACTLY this structure (no extra text, just valid JSON):
+{
+  "overall_score": <number 1-10>,
+  "overall_summary": "<2-3 sentence overall assessment>",
+  "scores": {
+    "ask_vs_tell": <number 1-10>,
+    "ask_vs_tell_detail": "<2-3 sentence analysis>",
+    "question_quality": <number 1-10>,
+    "question_quality_detail": "<2-3 sentence analysis>",
+    "tgrow_alignment": <number 1-10>,
+    "tgrow_detail": "<analysis of which tGROW stages appeared and which were missing>",
+    "ownership": <number 1-10>,
+    "ownership_detail": "<2-3 sentence analysis>"
+  },
+  "listening_mode": "<Win | Fix | Learn>",
+  "listening_detail": "<2-3 sentence explanation with evidence from the conversation>",
+  "strength": "<1-2 specific things they did well, with an example from the conversation>",
+  "improvement": "<1-2 specific things to improve, with a concrete suggestion>",
+  "next_question": "<One specific question they could have asked at a key moment, with context about when to use it>"
+}`;
+
+// ── STATE ─────────────────────────────────────────────────────────
+let apiKey = HARDCODED_KEY;
+let messages = [];
+let exchangeCount = 0;
+let isWaiting = false;
+
+// ── INIT ──────────────────────────────────────────────────────────
+window.onload = () => {
+  if (apiKey) {
+    show('screen-welcome');
+  } else {
+    show('screen-key');
+  }
+};
+
+function show(id) {
+  ['screen-key','screen-welcome','screen-chat','screen-feedback'].forEach(s => {
+    const el = document.getElementById(s);
+    if (el) el.style.display = s === id ? (s === 'screen-chat' ? 'flex' : 'block') : 'none';
+  });
+}
+
+// ── KEY SCREEN ────────────────────────────────────────────────────
+function submitKey() {
+  const val = document.getElementById('api-key-input').value.trim();
+  const err = document.getElementById('key-error');
+  if (!val.startsWith('sk-ant-') && !val.startsWith('sk-')) {
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+  apiKey = val;
+  show('screen-welcome');
+}
+
+// ── CHAT ──────────────────────────────────────────────────────────
+function startChat() {
+  messages = [];
+  exchangeCount = 0;
+  document.getElementById('chat-window').innerHTML = '';
+  updateExchangeCount();
+  show('screen-chat');
+  document.getElementById('chat-input').focus();
+
+  // Opening message from Alex
+  setTimeout(() => {
+    const opening = "Hi — you wanted to meet? I've got a few things going on this week, so I appreciate you keeping it brief if we can.";
+    appendBubble('employee', opening);
+    messages.push({ role: 'assistant', content: opening });
+  }, 400);
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text  = input.value.trim();
+  if (!text || isWaiting) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  isWaiting = true;
+  document.getElementById('send-btn').disabled = true;
+
+  appendBubble('manager', text);
+  messages.push({ role: 'user', content: text });
+
+  showTyping();
+
+  try {
+    const reply = await callClaude(EMPLOYEE_SYSTEM_PROMPT, messages);
+    hideTyping();
+    appendBubble('employee', reply);
+    messages.push({ role: 'assistant', content: reply });
+    exchangeCount++;
+    updateExchangeCount();
+    detectTgrow(text);
+  } catch(e) {
+    hideTyping();
+    appendBubble('employee', `[Error: ${e.message}. Check your API key and try again.]`);
+  }
+
+  isWaiting = false;
+  document.getElementById('send-btn').disabled = false;
+  document.getElementById('chat-input').focus();
+}
+
+function appendBubble(role, text) {
+  const win = document.getElementById('chat-window');
+  const isManager = role === 'manager';
+  const wrap = document.createElement('div');
+  wrap.className = `bubble-wrap ${role}`;
+  wrap.innerHTML = `
+    <div class="bubble-avatar">${isManager ? 'Me' : 'A'}</div>
+    <div class="bubble">${escHtml(text)}</div>`;
+  win.appendChild(wrap);
+  win.scrollTop = win.scrollHeight;
+}
+
+let typingEl = null;
+function showTyping() {
+  const win = document.getElementById('chat-window');
+  typingEl = document.createElement('div');
+  typingEl.className = 'bubble-wrap employee';
+  typingEl.innerHTML = `
+    <div class="bubble-avatar">A</div>
+    <div class="typing-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  win.appendChild(typingEl);
+  win.scrollTop = win.scrollHeight;
+}
+function hideTyping() { if (typingEl) { typingEl.remove(); typingEl = null; } }
+
+function updateExchangeCount() {
+  document.getElementById('exchange-count').textContent =
+    `${exchangeCount} exchange${exchangeCount !== 1 ? 's' : ''}`;
+  if (exchangeCount >= 8) {
+    document.getElementById('feedback-btn').classList.add('visible');
+  }
+}
+
+function detectTgrow(text) {
+  const t = text.toLowerCase();
+  const stages = {
+    't': ['topic','talk about','discuss','focus on','bring up','what\'s on','what would be helpful','what\'s this about'],
+    'g': ['goal','achieve','want','outcome','success','look like','hoping for','aiming','end up with'],
+    'r': ['currently','happening now','right now','what\'s been','tried','working','getting in','obstacles','reality','situation'],
+    'o': ['options','could do','alternatives','possibilities','else could','what if','approaches','ways'],
+    'w': ['will you','commit','next step','when will','by when','action','plan to','going to']
+  };
+  Object.entries(stages).forEach(([stage, keywords]) => {
+    if (keywords.some(k => t.includes(k))) {
+      document.getElementById(`pill-${stage}`).classList.add('active');
+    }
+  });
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+           .replace(/\n/g,'<br>');
+}
+
+// ── FEEDBACK ──────────────────────────────────────────────────────
+async function requestFeedback() {
+  show('screen-feedback');
+  document.getElementById('loading-feedback').style.display = 'block';
+  document.getElementById('feedback-content').style.display = 'none';
+
+  const transcript = messages.map(m =>
+    `${m.role === 'user' ? 'MANAGER' : 'ALEX'}: ${m.content}`
+  ).join('\n\n');
+
+  const feedbackMessages = [{
+    role: 'user',
+    content: `Please analyse this coaching conversation and return feedback as JSON:\n\n${transcript}`
+  }];
+
+  try {
+    const raw = await callClaude(FEEDBACK_SYSTEM_PROMPT, feedbackMessages);
+    const jsonStr = raw.replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+    const fb = JSON.parse(jsonStr);
+    renderFeedback(fb);
+  } catch(e) {
+    document.getElementById('loading-feedback').innerHTML =
+      `<p style="color:var(--red)">Could not generate feedback: ${e.message}.<br>Please check your API key and try again.</p>
+       <button class="try-again-btn" style="margin-top:16px" onclick="tryAgain()">↩ Try Again</button>`;
+  }
+}
+
+function renderFeedback(fb) {
+  document.getElementById('loading-feedback').style.display = 'none';
+  document.getElementById('feedback-content').style.display = 'block';
+
+  // Overall
+  document.getElementById('overall-score').innerHTML = `${fb.overall_score}<span>/10</span>`;
+  document.getElementById('overall-summary').textContent = fb.overall_summary;
+
+  // Score cards
+  const scoreGrid = document.getElementById('score-grid');
+  const scoreItems = [
+    { key: 'ask_vs_tell',      label: 'Ask vs. Tell',      detail: fb.scores.ask_vs_tell_detail,      score: fb.scores.ask_vs_tell      },
+    { key: 'question_quality', label: 'Question Quality',  detail: fb.scores.question_quality_detail,  score: fb.scores.question_quality  },
+    { key: 'tgrow_alignment',  label: 'tGROW Alignment',   detail: fb.scores.tgrow_detail,             score: fb.scores.tgrow_alignment   },
+    { key: 'ownership',        label: 'Building Ownership', detail: fb.scores.ownership_detail,         score: fb.scores.ownership         },
+  ];
+  const colors = ['var(--teal)','var(--gold)','var(--navy)','var(--red)'];
+  scoreGrid.innerHTML = '';
+  scoreItems.forEach((item, i) => {
+    const pct = (item.score / 10) * 100;
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.title = item.detail;
+    card.innerHTML = `
+      <div class="score-card-label">${item.label}</div>
+      <div class="score-card-val">${item.score}<span>/10</span></div>
+      <div class="score-bar-outer">
+        <div class="score-bar-inner" style="width:0%;background:${colors[i]}" data-pct="${pct}"></div>
+      </div>`;
+    scoreGrid.appendChild(card);
+  });
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-inner').forEach(b => {
+      b.style.width = b.dataset.pct + '%';
+    });
+  }, 200);
+
+  // Listening mode
+  const mode = (fb.listening_mode || 'Fix').toLowerCase();
+  const modeLabels = { win: 'Listen to Win', fix: 'Listen to Fix', learn: 'Listen to Learn' };
+  const modeKey = Object.keys(modeLabels).find(k => mode.includes(k)) || 'fix';
+  document.getElementById('listening-mode-display').innerHTML =
+    `<div class="listening-mode ${modeKey}">${modeLabels[modeKey]}</div>`;
+  document.getElementById('listening-detail').textContent = fb.listening_detail;
+
+  // tGROW
+  document.getElementById('tgrow-detail').textContent = fb.scores.tgrow_detail;
+
+  // Strength / Improve / Next Q
+  document.getElementById('strength-detail').textContent  = fb.strength;
+  document.getElementById('improve-detail').textContent   = fb.improvement;
+  document.getElementById('next-question').textContent    = fb.next_question;
+}
+
+function tryAgain() {
+  messages = [];
+  exchangeCount = 0;
+  document.querySelectorAll('.tgrow-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('feedback-btn').classList.remove('visible');
+  startChat();
+}
+
+// ── API CALL ──────────────────────────────────────────────────────
+async function callClaude(systemPrompt, msgs) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'content-type': 'application/json',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: 1024,
+      system: systemPrompt,
+      messages: msgs
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `API error ${res.status}`);
+  }
+  const data = await res.json();
+  return data.content[0].text;
+}
+</script>
+</body>
+</html>
